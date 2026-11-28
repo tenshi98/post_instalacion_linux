@@ -165,6 +165,21 @@ sudo apt update
 sudo apt install codium
 ```
 
+### Claude Code
+
+```bash
+# ----------------- Agregar Repositorio -----------------
+sudo apt install curl gnupg
+sudo curl -fsSLo /usr/share/keyrings/claude-desktop-archive-keyring.asc https://downloads.claude.ai/claude-desktop/key.asc
+gpg --show-keys /usr/share/keyrings/claude-desktop-archive-keyring.asc
+
+# La única huella digital que gpg imprima debe ser : 31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE
+echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/claude-desktop-archive-keyring.asc] https://downloads.claude.ai/claude-desktop/apt/stable stable main" | sudo tee /etc/apt/sources.list.d/claude-desktop.list
+
+# ----------------- Instalación VSCodium -----------------
+sudo apt update && sudo apt install claude-desktop
+```
+
 ---
 ## Entornos de Trabajo
 
